@@ -1,4 +1,13 @@
-const Cart = ({ cart, addToCart, removeFromCart }) => {
+import CartItem from "./CartItem";
+import { useEffect } from "react";
+import { useCart } from "../Context/CartContext";
+
+const Cart = () => {
+  const { getTotal, cart, total } = useCart();
+  useEffect(() => {
+    getTotal();
+  });
+
   return (
     <div>
       {cart.length === 0 ? (
@@ -6,30 +15,11 @@ const Cart = ({ cart, addToCart, removeFromCart }) => {
       ) : (
         <div>
           <h3>Your Cart</h3>
+          <h4>Your total is: ${total}</h4>
           {cart.map((cartItem) => {
             return (
               <div key={cartItem.id}>
-                <li>
-                  {cartItem.name}
-
-                  <div>
-                    Quantity: {cartItem.quantity}
-                    <button
-                      onClick={() => {
-                        addToCart(cartItem);
-                      }}
-                    >
-                      +
-                    </button>
-                    <button
-                      onClick={() => {
-                        removeFromCart(cartItem);
-                      }}
-                    >
-                      -
-                    </button>
-                  </div>
-                </li>
+                <CartItem cartItem={cartItem} />
                 <hr />
               </div>
             );

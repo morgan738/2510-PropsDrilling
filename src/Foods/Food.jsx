@@ -1,4 +1,7 @@
-const Food = ({ food, addToCart }) => {
+import { useCart } from "../Context/CartContext";
+
+const Food = ({ food }) => {
+  const { addToCart } = useCart();
   return (
     <li>
       {food.name}

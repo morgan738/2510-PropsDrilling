@@ -1,11 +1,11 @@
 import Food from "./Food";
 
-const Foods = ({ foods, addToCart }) => {
+const Foods = ({ foods }) => {
   return (
     <div>
       <ul>
         {foods.map((food) => {
-          return <Food food={food} key={food.id} addToCart={addToCart} />;
+          return <Food food={food} key={food.id} />;
         })}
       </ul>
     </div>
